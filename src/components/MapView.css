@@ -1,0 +1,48 @@
+/* ============ Обёртка Leaflet ============ */
+.Leaflet_wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  isolation: isolate;
+}
+
+.Leaflet_container {
+  position: absolute;
+  inset: 0;
+}
+
+/* ============ Leaflet в тёмной теме ============ */
+.leaflet-container {
+  font-family: inherit;
+  background: #0b1426;
+}
+
+.dark-tiles {
+  filter: invert(1) hue-rotate(370deg) brightness(0.62) contrast(1.08) saturate(1.35) sepia(0.06);
+}
+
+.leaflet-control-attribution {
+  background: rgba(14, 23, 38, 0.8) !important;
+  color: #64748b !important;
+  font-size: 9px;
+}
+
+.leaflet-control-attribution a {
+  color: #94a3b8 !important;
+}
+
+/* ============ Ошибка загрузки карты ============ */
+.Leaflet_error {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  top: 12px;
+  z-index: 1000;
+  border-radius: 12px;
+  border: 1px solid rgba(244, 63, 94, 0.4);
+  background-color: rgba(14, 23, 38, 0.95);
+  padding: 12px;
+  font-size: 11px;
+  color: #fda4af;
+  word-break: break-word;
+}

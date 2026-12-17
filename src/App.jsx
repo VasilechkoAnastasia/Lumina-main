@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Maximize2, Smartphone, Compass } from 'lucide-react';
+import { Compass } from 'lucide-react';
 import './App.css';
 
 import { api } from './api';
@@ -228,26 +228,6 @@ export default function App() {
 
   return (
     <div className="App_wrapper">
-      {/* Top Desktop Bar */}
-      <div className="Top_bar">
-        <span className="Top_bar_brand">
-          <span className="Pulse_dot_wrap">
-            <span className="Pulse_dot_ring" />
-            <span className="Pulse_dot_core" />
-          </span>
-          <span className="Top_bar_brand_text">Lumina Engine v3.0</span>
-        </span>
-
-        <div className="Top_bar_divider" />
-
-        <button
-          onClick={() => setIsMobileFrame(!isMobileFrame)}
-          className="Top_bar_toggle_btn"
-        >
-          {isMobileFrame ? <Maximize2 size={13} /> : <Smartphone size={13} />}
-          {isMobileFrame ? 'Повноекранний режим' : 'Вид Смартфона'}
-        </button>
-      </div>
 
       {/* MAIN FRAME */}
       <div className={`Main_frame ${isMobileFrame ? 'Main_frame_mobile' : 'Main_frame_desktop'}`}>
