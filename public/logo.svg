@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <!-- Градиент кольца как на скриншоте: бирюзовый -> голубой -> лавандовый -->
+    <linearGradient id="ringGradient" x1="15%" y1="85%" x2="85%" y2="15%">
+      <stop offset="0%" stop-color="#00F5D4" />
+      <stop offset="50%" stop-color="#38BDF8" />
+      <stop offset="100%" stop-color="#A855F7" />
+    </linearGradient>
+
+    <!-- Лёгкое мягкое свечение для букв LM -->
+    <filter id="textGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="6" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Внешнее градиентное кольцо (фон за ним полностью прозрачный) -->
+  <circle
+    cx="256"
+    cy="256"
+    r="224"
+    fill="#0B131E"
+    stroke="url(#ringGradient)"
+    stroke-width="28"
+  />
+
+  <!-- Буквы LM по центру -->
+  <text
+    x="256"
+    y="264"
+    text-anchor="middle"
+    dominant-baseline="central"
+    font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif"
+    font-weight="900"
+    font-size="168"
+    letter-spacing="-4"
+    fill="#00F5D4"
+    filter="url(#textGlow)"
+  >
+    LM
+  </text>
+</svg>
