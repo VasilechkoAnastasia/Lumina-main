@@ -6,10 +6,11 @@ export default function AuthModal({ mode, onClose, onSubmit }) {
   const [role, setRole] = useState('user');
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    onSubmit({ role, name, email });
+    onSubmit({ role, name, email, password });
   };
 
   return (
@@ -40,20 +41,31 @@ export default function AuthModal({ mode, onClose, onSubmit }) {
             </div>
           </div>
 
-          <div>
-            <label className="Form_label">Ім'я:</label>
-            <input
-              type="text" required placeholder="Ваше ім'я"
-              value={name} onChange={(e) => setName(e.target.value)}
-              className="Form_input"
-            />
-          </div>
+          {mode === 'register' && (
+            <div>
+              <label className="Form_label">Ім'я:</label>
+              <input
+                type="text" required placeholder="Ваше ім'я"
+                value={name} onChange={(e) => setName(e.target.value)}
+                className="Form_input"
+              />
+            </div>
+          )}
 
           <div>
             <label className="Form_label">Email:</label>
             <input
               type="email" required placeholder="email@example.com"
               value={email} onChange={(e) => setEmail(e.target.value)}
+              className="Form_input"
+            />
+          </div>
+
+          <div>
+            <label className="Form_label">Пароль:</label>
+            <input
+              type="password" required minLength={6} placeholder="Мінімум 6 символів"
+              value={password} onChange={(e) => setPassword(e.target.value)}
               className="Form_input"
             />
           </div>

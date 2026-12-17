@@ -17,6 +17,7 @@ export default function ProfileTab({
   onAdjustSeats,
   onCreateVenue,
   onVipActivate,
+  onAuthSubmit, // <-- приходит из App.jsx
   venues = [],
 }) {
   const [showAuth, setShowAuth] = useState(false);
@@ -24,7 +25,6 @@ export default function ProfileTab({
   const [showAddVenue, setShowAddVenue] = useState(false);
   const [showCard, setShowCard] = useState(false);
 
-  // Безопасное имя — если userState.name пустой, не крашимся
   const safeName = (userState?.name || 'U').substring(0, 2).toUpperCase();
   const safeNameFull = userState?.name || 'Користувач';
   const safeEmail = userState?.email || 'user@lumina.app';
@@ -213,14 +213,8 @@ export default function ProfileTab({
         <AuthModal
           mode={authMode}
           onClose={() => setShowAuth(false)}
-          onSubmit={(data) => {
-            const isOwner = data.role === 'owner';
-            onUpdateUser({
-              isLoggedIn: true,
-              name: data.name || (isOwner ? 'Власник Закладу' : 'Олексій Коваленко'),
-              email: data.email || 'user@lumina.app',
-              role: data.role,
-            });
+          onSubmit={async (data) => {
+            await onAuthSubmit({ mode: authMode, ...data });
             setShowAuth(false);
           }}
         />
@@ -229,8 +223,8 @@ export default function ProfileTab({
       {showAddVenue && (
         <AddVenueModal
           onClose={() => setShowAddVenue(false)}
-          onSubmit={(form) => {
-            onCreateVenue(form);
+          onSubmit={async (form) => {
+            await onCreateVenue(form);
             setShowAddVenue(false);
           }}
         />
@@ -239,9 +233,8 @@ export default function ProfileTab({
       {showCard && (
         <CardModal
           onClose={() => setShowCard(false)}
-          onSubmit={(card) => {
-            const last4 = card.slice(-4) || '8842';
-            onUpdateUser({ linkedCard: `**** ${last4}` });
+          onSubmit={async (card) => {
+            await onUpdateUser({ linkedCard: card });
             setShowCard(false);
           }}
         />

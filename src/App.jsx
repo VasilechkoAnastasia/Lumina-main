@@ -1,8 +1,8 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Maximize2, Smartphone, Compass } from 'lucide-react';
 import './App.css';
 
-import { INITIAL_VENUES, INITIAL_BOOKINGS } from './data/venues';
+import { api } from './api';
 import Notch from './components/Notch';
 import Header from './components/Header';
 import MapTab from './components/MapTab';
@@ -12,8 +12,19 @@ import OfflineTab from './components/OfflineTab';
 import BookingModal from './components/BookingModal';
 import BottomMenu from './components/BottomMenu';
 
+const EMPTY_USER = {
+  isLoggedIn: false,
+  name: '',
+  email: '',
+  role: 'user',
+  isPro: false,
+  isVipBusiness: false,
+  linkedCard: null,
+  bookingsCountThisWeek: 0,
+};
+
 export default function App() {
-  const [venues, setVenues] = useState(INITIAL_VENUES);
+  const [venues, setVenues] = useState([]);
   const [selectedVenue, setSelectedVenue] = useState(null);
   const [searchQuery, setSearchQuery] = useState('');
   const [activeTab, setActiveTab] = useState('map');
@@ -21,121 +32,199 @@ export default function App() {
   const [isMobileFrame, setIsMobileFrame] = useState(true);
 
   const [filters, setFilters] = useState({
-    power: false,
-    generator: false,
-    water: false,
-    seatsOnly: false,
-    vip: false,
+    power: false, generator: false, water: false, seatsOnly: false, vip: false,
   });
 
-  const [userState, setUserState] = useState({
-    isLoggedIn: false,
-    name: '',
-    email: '',
-    role: 'user',
-    isPro: false,
-    isVipBusiness: false,
-    linkedCard: null,
-    bookingsCountThisWeek: 1,
-  });
-
-  const [userBookings, setUserBookings] = useState(INITIAL_BOOKINGS);
+  const [userState, setUserState] = useState(EMPTY_USER);
+  const [userBookings, setUserBookings] = useState([]);
   const [isBookingOpen, setIsBookingOpen] = useState(false);
+  const [loading, setLoading] = useState(true);
 
-  const toggleFilter = (key) => {
-    setFilters((prev) => ({ ...prev, [key]: !prev[key] }));
-  };
+  // ===== Initial load =====
+  useEffect(() => {
+    (async () => {
+      try {
+        const list = await api.getVenues();
+        setVenues(list);
 
-  const filteredVenues = venues.filter((v) => {
-    if (filters.power && !v.hasPower) return false;
-    if (filters.generator && !v.powerSource.toLowerCase().includes('генератор')) return false;
-    if (filters.water && !v.hasWater) return false;
-    if (filters.seatsOnly && v.availableSeats <= 0) return false;
-    if (filters.vip && !v.isPromoted) return false;
-    if (searchQuery.trim() !== '') {
-      const q = searchQuery.toLowerCase();
-      return (
-        v.name.toLowerCase().includes(q) ||
-        v.category.toLowerCase().includes(q) ||
-        v.address.toLowerCase().includes(q)
-      );
-    }
-    return true;
-  });
+        if (api.getToken()) {
+          try {
+            const { user } = await api.me();
+            setUserState({ ...user, isLoggedIn: true });
+            const bookings = await api.getBookings();
+            setUserBookings(bookings);
+          } catch {
+            api.setToken('');
+          }
+        }
+      } catch (e) {
+        console.error(e);
+      } finally {
+        setLoading(false);
+      }
+    })();
+  }, []);
 
-  const handleReset = () => {
-    setVenues(INITIAL_VENUES);
+  // ===== Re-fetch on filters/search change =====
+  useEffect(() => {
+    if (loading) return;
+    const t = setTimeout(async () => {
+      try {
+        const list = await api.getVenues({ ...filters, q: searchQuery });
+        setVenues(list);
+      } catch (e) {
+        console.error(e);
+      }
+    }, 200);
+    return () => clearTimeout(t);
+  }, [filters, searchQuery, loading]);
+
+  const toggleFilter = (key) => setFilters((p) => ({ ...p, [key]: !p[key] }));
+
+  const handleReset = async () => {
     setFilters({ power: false, generator: false, water: false, seatsOnly: false, vip: false });
     setSearchQuery('');
+    const list = await api.getVenues();
+    setVenues(list);
   };
 
-  const handleConfirmBooking = ({ time, duration, payment }) => {
-    if (!selectedVenue) return null;
+  // ===== Auth submit (login / register) =====
+  const handleAuthSubmit = async ({ mode, role, name, email, password }) => {
+    try {
+      const { token, user } = mode === 'login'
+        ? await api.login({ email, password })
+        : await api.register({ name: name || 'User', email, password, role });
 
-    if (userState.role === 'user' && !userState.isPro && userState.bookingsCountThisWeek >= 3) {
-      alert("Ви досягли ліміту 3 безкоштовних бронювань на тиждень! Оформіть Lumina PRO у профілі для безлімітного доступу.");
+      api.setToken(token); // <-- сохраняем токен в localStorage
+      setUserState({ ...user, isLoggedIn: true });
+
+      const bookings = await api.getBookings();
+      setUserBookings(bookings);
+      setActiveTab('profile');
+    } catch (e) {
+      alert('Помилка: ' + e.message);
+    }
+  };
+
+  const handleLogout = () => {
+    api.setToken('');
+    setUserState(EMPTY_USER);
+    setUserBookings([]);
+    setActiveTab('map');
+  };
+
+  // ===== Booking flow =====
+  const handleOpenBooking = () => {
+    if (!userState.isLoggedIn) {
+      alert('Спочатку увійдіть або зареєструйтесь у вкладці «Профіль»');
+      setActiveTab('profile');
+      return;
+    }
+    setIsBookingOpen(true);
+  };
+
+  const handleConfirmBooking = async ({ time, duration, payment }) => {
+    if (!selectedVenue) return null;
+    try {
+      const booking = await api.createBooking({
+        venueId: selectedVenue.id,
+        time, duration, payment,
+      });
+      setUserBookings((prev) => [booking, ...prev]);
+      setVenues((prev) =>
+        prev.map((v) =>
+          v.id === selectedVenue.id
+            ? { ...v, availableSeats: Math.max(0, v.availableSeats - 1) }
+            : v
+        )
+      );
+      setUserState((prev) => ({
+        ...prev,
+        bookingsCountThisWeek: (prev.bookingsCountThisWeek || 0) + 1,
+      }));
+      return booking;
+    } catch (e) {
+      alert('Не вдалося забронювати: ' + e.message);
       return null;
     }
+  };
 
-    const code = `${Math.floor(100 + Math.random() * 899)}-${Math.floor(100 + Math.random() * 899)}`;
-    const newBooking = {
-      id: `LUM-${Math.floor(1000 + Math.random() * 9000)}-Z`,
-      venueName: selectedVenue.name,
-      address: selectedVenue.address,
-      date: 'Сьогодні',
-      time: `${time} (${duration})`,
-      seats: 1,
-      payment:
-        payment === 'online'
-          ? `Онлайн (${userState.linkedCard || 'Apple Pay'})`
-          : 'Готівкою в закладі',
-      qrData: `LUMINA-PASS-${selectedVenue.id}-${Date.now()}`,
-      status: 'Підтверджено',
-      hasPower: selectedVenue.hasPower,
-      powerSource: selectedVenue.powerSource,
-      code,
-    };
+  const handleCreateVenue = async (form) => {
+    try {
+      const created = await api.createVenue(form);
+      setVenues((prev) => [created, ...prev]);
+    } catch (e) {
+      alert('Помилка створення: ' + e.message);
+    }
+  };
 
-    setVenues((prev) =>
-      prev.map((v) =>
-        v.id === selectedVenue.id
-          ? { ...v, availableSeats: Math.max(0, v.availableSeats - 1) }
-          : v
-      )
+  // ===== Owner actions =====
+  const handleTogglePower = async (id) => {
+    const venue = venues.find((v) => v.id === id);
+    if (!venue) return;
+    try {
+      const updated = await api.updateVenue(id, { hasPower: !venue.hasPower });
+      setVenues((prev) => prev.map((v) => (v.id === id ? updated : v)));
+    } catch (e) { console.error(e); }
+  };
+
+  const handleToggleWater = async (id) => {
+    const venue = venues.find((v) => v.id === id);
+    if (!venue) return;
+    try {
+      const updated = await api.updateVenue(id, { hasWater: !venue.hasWater });
+      setVenues((prev) => prev.map((v) => (v.id === id ? updated : v)));
+    } catch (e) { console.error(e); }
+  };
+
+  const handleAdjustSeats = async (id, delta) => {
+    const venue = venues.find((v) => v.id === id);
+    if (!venue) return;
+    const next = Math.max(0, Math.min(venue.totalSeats, venue.availableSeats + delta));
+    try {
+      const updated = await api.updateVenue(id, { availableSeats: next });
+      setVenues((prev) => prev.map((v) => (v.id === id ? updated : v)));
+    } catch (e) { console.error(e); }
+  };
+
+  const handleActivatePro = async () => {
+    try {
+      await api.activatePro();
+      setUserState((prev) => ({ ...prev, isPro: true }));
+    } catch (e) { alert(e.message); }
+  };
+
+  const handleActivateVip = async () => {
+    try {
+      await api.activateVip();
+      setUserState((prev) => ({ ...prev, isVipBusiness: true }));
+      const list = await api.getVenues();
+      setVenues(list);
+    } catch (e) { alert(e.message); }
+  };
+
+  const handleUpdateUser = async (patch) => {
+    if (patch.linkedCard) {
+      try {
+        const res = await api.linkCard(patch.linkedCard);
+        setUserState((prev) => ({ ...prev, linkedCard: res.linkedCard }));
+      } catch (e) { alert(e.message); }
+      return;
+    }
+    if (patch.isPro) {
+      await handleActivatePro();
+      return;
+    }
+    setUserState((prev) => ({ ...prev, ...patch }));
+  };
+
+  if (loading) {
+    return (
+      <div className="App_wrapper">
+        <div style={{ color: '#00F5D4', fontSize: 14 }}>Завантаження...</div>
+      </div>
     );
-
-    setUserBookings((prev) => [newBooking, ...prev]);
-    setUserState((prev) => ({ ...prev, bookingsCountThisWeek: prev.bookingsCountThisWeek + 1 }));
-
-    return newBooking;
-  };
-
-  const handleCreateVenue = (form) => {
-    const created = {
-      id: Date.now(),
-      name: form.name || 'Новий Заклад Lumina',
-      category: form.category,
-      address: form.address || 'вул. Центральна, 1',
-      dist: '100 м',
-      x: 50 + Math.floor(Math.random() * 20 - 10),
-      y: 40 + Math.floor(Math.random() * 20 - 10),
-      hasPower: form.hasPower,
-      powerSource: form.powerSource,
-      hasWater: form.hasWater,
-      hasStarlink: form.hasStarlink,
-      internetSpeed: '300 Мбіт/с',
-      availableSeats: Number(form.totalSeats),
-      totalSeats: Number(form.totalSeats),
-      pricePerSlot: form.pricePerSlot,
-      rating: 5.0,
-      reviewsCount: 1,
-      isPromoted: userState.isVipBusiness,
-      coverUrl: 'https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=600&q=80',
-      description: 'Офіційно зареєстрований партнерський заклад мережі Lumina.',
-      lastUpdated: 'щойно',
-    };
-    setVenues((prev) => [created, ...prev]);
-  };
+  }
 
   return (
     <div className="App_wrapper">
@@ -185,10 +274,10 @@ export default function App() {
         <div className="Main_content">
           {activeTab === 'map' && (
             <MapTab
-              venues={filteredVenues}
+              venues={venues}
               selectedVenue={selectedVenue}
               onSelectVenue={setSelectedVenue}
-              onBook={() => setIsBookingOpen(true)}
+              onBook={handleOpenBooking}
               onReset={handleReset}
               isOffline={isOffline}
             />
@@ -200,47 +289,14 @@ export default function App() {
             <ProfileTab
               userState={userState}
               venues={venues}
-              onUpdateUser={(patch) => setUserState((prev) => ({ ...prev, ...patch }))}
-              onLogout={() => setUserState((prev) => ({ ...prev, isLoggedIn: false }))}
-              onTogglePower={(id) =>
-                setVenues((prev) =>
-                  prev.map((v) =>
-                    v.id === id
-                      ? {
-                          ...v,
-                          hasPower: !v.hasPower,
-                          powerSource: !v.hasPower ? 'Генератор (УВІМК)' : 'Знеструмлено',
-                          lastUpdated: 'щойно',
-                        }
-                      : v
-                  )
-                )
-              }
-              onToggleWater={(id) =>
-                setVenues((prev) =>
-                  prev.map((v) =>
-                    v.id === id ? { ...v, hasWater: !v.hasWater, lastUpdated: 'щойно' } : v
-                  )
-                )
-              }
-              onAdjustSeats={(id, delta) =>
-                setVenues((prev) =>
-                  prev.map((v) =>
-                    v.id === id
-                      ? {
-                          ...v,
-                          availableSeats: Math.max(0, Math.min(v.totalSeats, v.availableSeats + delta)),
-                          lastUpdated: 'щойно',
-                        }
-                      : v
-                  )
-                )
-              }
+              onAuthSubmit={handleAuthSubmit}
+              onUpdateUser={handleUpdateUser}
+              onLogout={handleLogout}
+              onTogglePower={handleTogglePower}
+              onToggleWater={handleToggleWater}
+              onAdjustSeats={handleAdjustSeats}
               onCreateVenue={handleCreateVenue}
-              onVipActivate={() => {
-                setUserState((prev) => ({ ...prev, isVipBusiness: true }));
-                setVenues((prev) => prev.map((v) => ({ ...v, isPromoted: true })));
-              }}
+              onVipActivate={handleActivateVip}
             />
           )}
 
