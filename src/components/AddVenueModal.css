@@ -1,0 +1,106 @@
+.Modal_overlay {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(7, 11, 18, 0.85);
+  backdrop-filter: blur(12px);
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.Modal_close {
+  position: absolute;
+  right: 1rem;
+  top: 1rem;
+  color: #94a3b8;
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+}
+.Modal_close:hover { color: #ffffff; }
+
+.Modal_box {
+  background-color: #0E1726;
+  border: 1px solid #1E2E48;
+  border-radius: 28px;
+  width: 100%;
+  max-width: 320px;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+  position: relative;
+}
+
+.Modal_box_scroll { max-height: 85vh; overflow-y: auto; gap: 0.75rem; }
+
+.Modal_title {
+  font-weight: 800;
+  font-size: 14px;
+  color: #f1f5f9;
+  text-align: center;
+  margin: 0;
+}
+
+.Modal_form { display: flex; flex-direction: column; gap: 0.75rem; font-size: 12px; }
+
+.Form_label {
+  font-size: 10px;
+  color: #94a3b8;
+  font-weight: 600;
+  display: block;
+  margin-bottom: 0.25rem;
+}
+
+.Form_input {
+  width: 100%;
+  background-color: #141F32;
+  border: 1px solid #1E2E48;
+  border-radius: 0.75rem;
+  padding: 0.5rem 0.75rem;
+  color: #f1f5f9;
+  outline: none;
+  font-size: 12px;
+}
+.Form_input:focus { border-color: #00F5D4; }
+
+.Form_toggles { display: flex; gap: 0.5rem; padding-top: 0.25rem; }
+
+.Form_toggle_btn {
+  flex: 1;
+  padding: 0.375rem 0;
+  border-radius: 0.5rem;
+  border: 1px solid;
+  font-size: 10px;
+  font-weight: 700;
+  cursor: pointer;
+  background: none;
+}
+
+.Form_toggle_btn_power_on { background-color: rgba(0, 245, 212, 0.2); border-color: #00F5D4; color: #00F5D4; }
+.Form_toggle_btn_water_on { background-color: rgba(168, 85, 247, 0.2); border-color: #A855F7; color: #C084FC; }
+.Form_toggle_btn_off { background-color: #070B12; border-color: #1E2E48; color: #64748b; }
+
+.Form_submit_btn {
+  width: 100%;
+  padding: 0.75rem;
+  background: linear-gradient(to right, #00F5D4, #2DD4BF);
+  color: #020617;
+  font-weight: 800;
+  font-size: 12px;
+  border-radius: 0.75rem;
+  border: none;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+  margin-top: 0.5rem;
+  cursor: pointer;
+}
+
+.Form_submit_btn_amber {
+  background: linear-gradient(to right, #FBBF24, #F59E0B);
+  padding: 0.625rem;
+}

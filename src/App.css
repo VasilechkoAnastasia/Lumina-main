@@ -1,0 +1,237 @@
+/* ============ GLOBAL ============ */
+.App_wrapper {
+  min-height: 100vh;
+  background-color: #070B12;
+  color: #f1f5f9;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+.App_wrapper ::selection {
+  background-color: #00F5D4;
+  color: #020617;
+}
+
+@media (min-width: 640px) {
+  .App_wrapper { padding: 1rem; }
+}
+
+/* ============ KEYFRAMES (глобальные — используются в разных компонентах) ============ */
+@keyframes fireflyPulse {
+  0%, 100% { opacity: 0.3; transform: scale(0.9); }
+  50% { opacity: 0.95; transform: scale(1.15); filter: drop-shadow(0 0 12px #00F5D4); }
+}
+@keyframes amberGlow {
+  0%, 100% { opacity: 0.4; filter: drop-shadow(0 0 6px #F59E0B); }
+  50% { opacity: 1; filter: drop-shadow(0 0 18px #FBBF24); }
+}
+@keyframes magentaPulse {
+  0%, 100% { opacity: 0.5; filter: drop-shadow(0 0 8px #C084FC); }
+  50% { opacity: 1; filter: drop-shadow(0 0 20px #E879F9); }
+}
+@keyframes radarSweep {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+@keyframes ping {
+  75%, 100% { transform: scale(2); opacity: 0; }
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ============ TOP BAR ============ */
+.Top_bar {
+  display: none;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+  background-color: rgba(14, 23, 38, 0.9);
+  border: 1px solid #1E2E48;
+  padding: 0.625rem 1.25rem;
+  border-radius: 9999px;
+  font-size: 12px;
+  color: #cbd5e1;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(12px);
+}
+
+@media (min-width: 640px) {
+  .Top_bar { display: flex; }
+}
+
+.Top_bar_brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #e2e8f0;
+  font-weight: 500;
+}
+
+.Pulse_dot_wrap {
+  position: relative;
+  display: flex;
+  width: 10px;
+  height: 10px;
+}
+
+.Pulse_dot_ring {
+  position: absolute;
+  display: inline-flex;
+  width: 100%;
+  height: 100%;
+  border-radius: 9999px;
+  background-color: #00F5D4;
+  opacity: 0.75;
+  animation: ping 1s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+.Pulse_dot_core {
+  position: relative;
+  display: inline-flex;
+  width: 10px;
+  height: 10px;
+  border-radius: 9999px;
+  background-color: #00F5D4;
+}
+
+.Top_bar_brand_text {
+  background: linear-gradient(to right, #00F5D4, #38BDF8, #C084FC);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-weight: 700;
+}
+
+.Top_bar_divider {
+  height: 16px;
+  width: 1px;
+  background-color: #1e293b;
+}
+
+.Top_bar_toggle_btn {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  color: #cbd5e1;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 12px;
+  transition: color 0.2s;
+}
+
+.Top_bar_toggle_btn:hover { color: #00F5D4; }
+
+/* ============ MAIN FRAME ============ */
+.Main_frame {
+  width: 100%;
+  transition: all 0.5s;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background-color: #0B131E;
+  overflow: hidden;
+}
+
+.Main_frame_mobile {
+  max-width: 420px;
+  height: 870px;
+  border: 10px solid #131D2D;
+  box-shadow: 0 0 90px rgba(0, 245, 212, 0.15);
+  outline: 1px solid #1E2E48;
+}
+
+@media (min-width: 640px) {
+  .Main_frame_mobile { border-radius: 52px; }
+}
+
+.Main_frame_desktop {
+  max-width: 64rem;
+  height: 100vh;
+  border: 1px solid #1E2E48;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
+
+@media (min-width: 640px) {
+  .Main_frame_desktop {
+    height: 92vh;
+    border-radius: 1.5rem;
+  }
+}
+
+/* ============ MAIN CONTENT (контейнер вкладок) ============ */
+.Main_content {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  overflow: hidden;
+  background-color: #070B12;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ============ OFFLINE BANNER (в App, не в компоненте) ============ */
+.Offline_banner {
+  background: linear-gradient(to right, rgba(245, 158, 11, 0.2), #0B131E, rgba(245, 158, 11, 0.2));
+  border-bottom: 1px solid rgba(245, 158, 11, 0.4);
+  padding: 0.5rem 1rem;
+  font-size: 11px;
+  color: #FDE047;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 30;
+  backdrop-filter: blur(12px);
+}
+
+.Offline_banner_text {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 500;
+}
+
+.Offline_banner_tag {
+  font-size: 10px;
+  background-color: rgba(245, 158, 11, 0.2);
+  padding: 0.125rem 0.5rem;
+  border-radius: 0.375rem;
+  border: 1px solid rgba(245, 158, 11, 0.4);
+  font-family: ui-monospace, monospace;
+}
+
+/* ============ HOME INDICATOR ============ */
+.Home_indicator_wrap {
+  background-color: #0E1726;
+  padding-bottom: 0.375rem;
+  display: flex;
+  justify-content: center;
+  user-select: none;
+}
+
+.Home_indicator {
+  width: 128px;
+  height: 4px;
+  background-color: rgba(51, 65, 85, 0.6);
+  border-radius: 9999px;
+}
+
+/* ============ ICON HELPERS (общие) ============ */
+.Icon_teal { color: #00F5D4; }
+.Icon_teal_fill { color: #00F5D4; fill: #00F5D4; }
+.Icon_amber { color: #FBBF24; }
+.Icon_yellow { color: #FDE047; }
+.Icon_violet { color: #C084FC; }
+.Icon_pink { color: #E879F9; }
+.Icon_white { fill: #ffffff; }
+.Icon_dark { color: #020617; fill: #020617; }
+.Icon_gray { color: #64748b; }
+.Icon_pulse { animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+.Icon_spin { animation: spin 1s linear infinite; color: #FBBF24; }

@@ -1,0 +1,387 @@
+.Profile_page {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  padding: 1rem;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  background-color: #070B12;
+}
+
+.Auth_card {
+  background-color: #0E1726;
+  border: 1px solid #1E2E48;
+  border-radius: 1.5rem;
+  padding: 1.25rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
+
+.Auth_card_avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 9999px;
+  background: linear-gradient(to top right, #00F5D4, #A855F7);
+  padding: 2px;
+  margin: 0 auto;
+}
+
+.Auth_card_avatar_inner {
+  width: 100%;
+  height: 100%;
+  background-color: #0B131E;
+  border-radius: 9999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #00F5D4;
+}
+
+.Auth_card_title { font-size: 16px; font-weight: 800; color: #f1f5f9; margin: 0; }
+.Auth_card_desc { font-size: 12px; color: #94a3b8; margin: 0.25rem 0 0 0; }
+.Auth_card_desc_teal { color: #00F5D4; font-weight: 600; }
+.Auth_card_desc_amber { color: #FBBF24; font-weight: 600; }
+
+.Auth_card_buttons { display: flex; gap: 0.5rem; }
+
+.Auth_btn_secondary {
+  flex: 1;
+  padding: 0.75rem;
+  background-color: #141F32;
+  border: 1px solid #1E2E48;
+  border-radius: 0.75rem;
+  font-size: 12px;
+  font-weight: 700;
+  color: #e2e8f0;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.Auth_btn_secondary:hover { background-color: #1e293b; }
+
+.Auth_btn_primary {
+  flex: 1;
+  padding: 0.75rem;
+  background: linear-gradient(to right, #00F5D4, #2DD4BF);
+  color: #020617;
+  border: none;
+  border-radius: 0.75rem;
+  font-size: 12px;
+  font-weight: 800;
+  box-shadow: 0 10px 15px -3px rgba(0, 245, 212, 0.2);
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.Auth_btn_primary:active { transform: scale(0.95); }
+
+.Profile_logged { display: flex; flex-direction: column; gap: 1rem; }
+
+.Profile_header {
+  background-color: #0E1726;
+  border: 1px solid #1E2E48;
+  border-radius: 1rem;
+  padding: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.Profile_header_left { display: flex; align-items: center; gap: 0.75rem; }
+
+.Profile_avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 9999px;
+  background-color: #141F32;
+  border: 1px solid rgba(0, 245, 212, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #00F5D4;
+  font-weight: 700;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+.Profile_name_row { display: flex; align-items: center; gap: 0.375rem; flex-wrap: wrap; }
+.Profile_name { font-weight: 800; font-size: 14px; color: #f1f5f9; margin: 0; }
+
+.Profile_badge_pro {
+  font-size: 9px;
+  background-color: rgba(0, 245, 212, 0.2);
+  color: #00F5D4;
+  padding: 0.125rem 0.375rem;
+  border-radius: 4px;
+  font-family: ui-monospace, monospace;
+  font-weight: 700;
+}
+
+.Profile_badge_vip {
+  font-size: 9px;
+  background-color: rgba(253, 224, 71, 0.2);
+  color: #FDE047;
+  padding: 0.125rem 0.375rem;
+  border-radius: 4px;
+  font-family: ui-monospace, monospace;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 0.125rem;
+}
+
+.Profile_email { font-size: 11px; color: #94a3b8; }
+
+.Profile_logout_btn {
+  padding: 0.5rem;
+  color: #94a3b8;
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: color 0.2s;
+  display: flex;
+  align-items: center;
+}
+
+.Profile_logout_btn:hover { color: #fb7185; }
+
+.Profile_sections { display: flex; flex-direction: column; gap: 1rem; }
+
+.Profile_card {
+  background-color: #0E1726;
+  border: 1px solid #1E2E48;
+  border-radius: 1rem;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.Profile_card_top { display: flex; justify-content: space-between; align-items: center; }
+
+.Profile_card_title {
+  font-weight: 700;
+  font-size: 12px;
+  color: #e2e8f0;
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  margin: 0;
+}
+
+.Profile_card_meta { font-size: 10px; font-family: ui-monospace, monospace; color: #94a3b8; }
+
+.Pro_offer {
+  background: linear-gradient(to bottom right, #0B131E, #141F32);
+  padding: 0.875rem;
+  border-radius: 0.75rem;
+  border: 1px solid rgba(0, 245, 212, 0.3);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.Pro_offer_top { display: flex; justify-content: space-between; align-items: center; }
+.Pro_offer_name { font-weight: 800; font-size: 12px; color: #00F5D4; }
+.Pro_offer_price { font-size: 12px; font-weight: 700; color: #f1f5f9; }
+.Pro_offer_desc { font-size: 10px; color: #94a3b8; margin: 0; }
+
+.Pro_offer_btn {
+  width: 100%;
+  padding: 0.5rem;
+  background: linear-gradient(to right, #00F5D4, #2DD4BF);
+  color: #020617;
+  font-weight: 800;
+  font-size: 12px;
+  border-radius: 0.5rem;
+  border: none;
+  box-shadow: 0 4px 6px rgba(0, 245, 212, 0.2);
+  margin-top: 0.25rem;
+  cursor: pointer;
+}
+
+.Pro_active {
+  background-color: rgba(0, 245, 212, 0.1);
+  border: 1px solid rgba(0, 245, 212, 0.4);
+  padding: 0.75rem;
+  border-radius: 0.75rem;
+  font-size: 12px;
+  color: #00F5D4;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.Card_linked {
+  background-color: #070B12;
+  padding: 0.75rem;
+  border-radius: 0.75rem;
+  border: 1px solid #1E2E48;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+}
+
+.Card_linked_num { font-family: ui-monospace, monospace; color: #e2e8f0; }
+.Card_linked_status { font-size: 10px; color: #00F5D4; font-weight: 700; }
+
+.Card_add_btn {
+  width: 100%;
+  padding: 0.625rem;
+  background-color: #141F32;
+  border: 1px solid #1E2E48;
+  border-radius: 0.75rem;
+  font-size: 12px;
+  font-weight: 700;
+  color: #e2e8f0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.Card_add_btn:hover { background-color: #1e293b; }
+
+.Owner_add_btn {
+  width: 100%;
+  padding: 0.875rem;
+  background: linear-gradient(to right, #FBBF24, #F59E0B);
+  color: #020617;
+  font-weight: 800;
+  font-size: 12px;
+  border-radius: 1rem;
+  border: none;
+  box-shadow: 0 20px 25px -5px rgba(251, 191, 36, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  cursor: pointer;
+}
+
+.Owner_vip_card {
+  background-color: #0E1726;
+  border: 1px solid rgba(251, 191, 36, 0.4);
+  border-radius: 1rem;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.Owner_vip_top { display: flex; justify-content: space-between; align-items: center; }
+
+.Owner_vip_title {
+  font-weight: 700;
+  font-size: 12px;
+  color: #FDE047;
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  margin: 0;
+}
+
+.Owner_vip_tag {
+  font-size: 9px;
+  background-color: rgba(253, 224, 71, 0.2);
+  color: #FDE047;
+  padding: 0.125rem 0.5rem;
+  border-radius: 4px;
+  font-family: ui-monospace, monospace;
+}
+
+.Owner_vip_desc { font-size: 11px; color: #94a3b8; margin: 0; }
+
+.Owner_vip_btn {
+  width: 100%;
+  padding: 0.625rem;
+  background: linear-gradient(to right, #FDE047, #FBBF24);
+  color: #020617;
+  font-weight: 800;
+  font-size: 12px;
+  border-radius: 0.75rem;
+  border: none;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+  cursor: pointer;
+}
+
+.Owner_vip_active {
+  background-color: rgba(253, 224, 71, 0.1);
+  border: 1px solid rgba(253, 224, 71, 0.4);
+  padding: 0.625rem;
+  border-radius: 0.75rem;
+  font-size: 12px;
+  color: #FDE047;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.Owner_venues { display: flex; flex-direction: column; gap: 0.75rem; }
+.Owner_venues_title { font-weight: 700; font-size: 12px; color: #cbd5e1; margin: 0; }
+
+.Owner_venue_card {
+  background-color: #0E1726;
+  border: 1px solid #1E2E48;
+  border-radius: 1rem;
+  padding: 0.875rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+}
+
+.Owner_venue_top { display: flex; justify-content: space-between; align-items: flex-start; }
+.Owner_venue_name { font-weight: 700; font-size: 12px; color: #f1f5f9; margin: 0; }
+.Owner_venue_address { font-size: 10px; color: #94a3b8; margin: 0; }
+
+.Owner_venue_vip {
+  font-size: 8px;
+  background-color: #FDE047;
+  color: #020617;
+  font-weight: 900;
+  padding: 0.125rem 0.375rem;
+  border-radius: 4px;
+}
+
+.Owner_venue_controls { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.375rem; padding-top: 0.25rem; }
+
+.Owner_control_btn {
+  padding: 0.5rem;
+  border-radius: 0.75rem;
+  border: 1px solid;
+  font-size: 10px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  background: none;
+}
+
+.Owner_control_btn_power_on { background-color: rgba(0, 245, 212, 0.2); border-color: #00F5D4; color: #00F5D4; }
+.Owner_control_btn_water_on { background-color: rgba(168, 85, 247, 0.2); border-color: #A855F7; color: #C084FC; }
+.Owner_control_btn_off { background-color: #070B12; border-color: #1E2E48; color: #64748b; }
+
+.Owner_seats {
+  background-color: #070B12;
+  border: 1px solid #1E2E48;
+  padding: 0 0.5rem;
+  border-radius: 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 10px;
+}
+
+.Owner_seats_btn { font-weight: 700; color: #cbd5e1; background: none; border: none; cursor: pointer; }
+.Owner_seats_count { font-family: ui-monospace, monospace; color: #00F5D4; font-weight: 700; }

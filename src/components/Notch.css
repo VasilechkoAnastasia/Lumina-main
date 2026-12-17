@@ -1,0 +1,86 @@
+.Notch_bar {
+  background-color: #080D16;
+  padding: 0.875rem 1.75rem 0.5rem 1.75rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 50;
+  user-select: none;
+  border-bottom: 1px solid #141F32;
+}
+
+.Notch_time {
+  font-size: 12px;
+  font-weight: 600;
+  color: #e2e8f0;
+  letter-spacing: -0.01em;
+}
+
+.Notch_island {
+  width: 112px;
+  height: 20px;
+  background-color: #03060A;
+  border-radius: 9999px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 0.625rem;
+  border: 1px solid #1A283D;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.Notch_island_left {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.Notch_dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background-color: #00F5D4;
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.Notch_label {
+  font-size: 9px;
+  font-family: ui-monospace, monospace;
+  color: #00F5D4;
+  letter-spacing: 0.05em;
+  font-weight: 700;
+}
+
+.Notch_camera {
+  width: 10px;
+  height: 10px;
+  border-radius: 9999px;
+  background-color: #0E1726;
+  border: 1px solid #2D3F5E;
+}
+
+.Notch_status {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-size: 12px;
+  color: #cbd5e1;
+}
+
+.Notch_status_offline {
+  color: #FBBF24;
+  font-family: ui-monospace, monospace;
+  font-size: 10px;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.Notch_status_online {
+  color: #00F5D4;
+  font-family: ui-monospace, monospace;
+  font-size: 10px;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
